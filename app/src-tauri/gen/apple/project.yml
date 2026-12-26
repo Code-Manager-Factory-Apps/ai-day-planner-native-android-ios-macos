@@ -1,0 +1,31 @@
+name: Dayloom
+options:
+  bundleIdPrefix: app.dayloom
+  deploymentTarget:
+    iOS: "15.0"
+    macOS: "12.0"
+targets:
+  Dayloom_iOS:
+    type: application
+    platform: iOS
+    sources:
+      - Assets.xcassets
+    settings:
+      base:
+        PRODUCT_NAME: Dayloom
+        PRODUCT_BUNDLE_IDENTIFIER: app.dayloom.planner
+        INFOPLIST_FILE: Dayloom_iOS/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Dayloom_iOS/Dayloom_iOS.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  Dayloom_macOS:
+    type: application
+    platform: macOS
+    sources:
+      - Assets.xcassets
+    settings:
+      base:
+        PRODUCT_NAME: Dayloom
+        PRODUCT_BUNDLE_IDENTIFIER: app.dayloom.planner
+        INFOPLIST_FILE: Dayloom_macOS/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Dayloom_macOS/Dayloom_macOS.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
