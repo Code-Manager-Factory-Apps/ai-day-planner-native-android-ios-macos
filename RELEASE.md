@@ -12,10 +12,10 @@ npm test
 npm run typecheck
 npm run build
 
-cd src-tauri
-cargo test
-cargo clippy --all-targets -- -D warnings
-cargo fmt --check
+npm run cargo -- check --locked
+npm run cargo -- test
+npm run cargo -- clippy --all-targets -- -D warnings
+npm run cargo -- fmt --check
 ```
 
 Security & offline checks:
@@ -36,8 +36,8 @@ Security & offline checks:
 - **Build commands**:
   ```bash
   cd app
-  npx tauri android init
-  npx tauri android build --apk --aab
+  npm run tauri -- android init
+  npm run tauri -- android build --apk --aab
   ```
 - **Expected output paths**:
   - `app/src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk`
@@ -54,8 +54,8 @@ Security & offline checks:
 - **Build commands**:
   ```bash
   cd app
-  npx tauri ios init
-  npx tauri ios build --export-method app-store-connect
+  npm run tauri -- ios init
+  npm run tauri -- ios build --export-method app-store-connect
   ```
 - **Expected output path**:
   - `app/src-tauri/gen/apple/build/arm64/Dayloom.ipa`
@@ -70,7 +70,7 @@ Security & offline checks:
 - **Build command**:
   ```bash
   cd app
-  npx tauri build --target universal-apple-darwin --bundles dmg
+  npm run tauri -- build --target universal-apple-darwin --bundles dmg
   ```
 - **Expected output path**:
   - `app/src-tauri/target/universal-apple-darwin/release/bundle/dmg/Dayloom_0.1.0_universal.dmg`
@@ -83,7 +83,7 @@ Security & offline checks:
 - **Build command**:
   ```bash
   cd app
-  npx tauri build --bundles msi,nsis
+  npm run tauri -- build --bundles msi,nsis
   ```
 - **Expected output paths**:
   - `app/src-tauri/target/release/bundle/msi/Dayloom_0.1.0_x64_en-US.msi`

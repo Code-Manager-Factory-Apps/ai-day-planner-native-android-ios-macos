@@ -34,10 +34,12 @@ npm run typecheck
 npm run build
 
 # 3. Rust backend tests, lint, and formatting
-cd src-tauri
-cargo test
-cargo clippy --all-targets -- -D warnings
-cargo fmt --check
+npm run cargo -- check --locked
+npm run cargo -- test
+npm run cargo -- clippy --all-targets -- -D warnings
+npm run cargo -- fmt --check
 ```
 
 For native build instructions, signing inputs, expected artifact paths, and release verification, see [RELEASE.md](./RELEASE.md) and [tests/device-matrix.md](./tests/device-matrix.md).
+
+The npm Cargo and Tauri commands fall back to the user cache (`~/.cargo`) if the configured Cargo home or registry is read-only. For direct Cargo commands in that environment, run `export CARGO_HOME="$HOME/.cargo"` in your shell first.

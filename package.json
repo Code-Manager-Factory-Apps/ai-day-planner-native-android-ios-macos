@@ -10,11 +10,12 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "tauri": "tauri",
-    "tauri:dev": "tauri dev",
-    "tauri:build": "tauri build",
-    "tauri:android": "tauri android",
-    "tauri:ios": "tauri ios"
+    "cargo": "node scripts/native.mjs cargo",
+    "tauri": "node scripts/native.mjs",
+    "tauri:dev": "node scripts/native.mjs dev",
+    "tauri:build": "node scripts/native.mjs build",
+    "tauri:android": "node scripts/native.mjs android",
+    "tauri:ios": "node scripts/native.mjs ios"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.13.0",
