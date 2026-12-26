@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dayloom</string>
+    <string name="main_activity_title">Dayloom</string>
+    <string name="permission_notifications_rationale">Dayloom uses local notifications only to remind you when a scheduled block starts.</string>
+    <string name="permission_local_network_rationale">Dayloom uses local Wi-Fi discovery only to share a day plan directly with nearby devices.</string>
+</resources>

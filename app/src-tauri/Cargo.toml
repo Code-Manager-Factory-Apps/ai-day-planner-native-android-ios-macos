@@ -1,15 +1,20 @@
 [package]
 name = "dayloom"
 version = "0.1.0"
+description = "Dayloom — offline-first native day planner"
+authors = ["Dayloom Contributors"]
 edition = "2021"
-description = "AI Day Planner native backend"
+rust-version = "1.77.2"
 
 [lib]
 name = "dayloom_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
 [dependencies]
-rusqlite = { version = "0.32", features = ["bundled"] }
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
-time = { version = "0.3", features = ["parsing", "formatting", "macros"] }
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
